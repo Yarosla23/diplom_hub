@@ -1,0 +1,43 @@
+{
+  "name": "Diplom App",
+  "short_name": "Diplom",
+  "description": "Diplom Application",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "scope": "./",
+  "prefer_related_applications": false,
+  "categories": ["productivity", "utilities"],
+  "dir": "ltr",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./pwa_icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Home",
+      "url": "./",
+      "icons": [{ "src": "./pwa_icon.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./pwa_icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+} 

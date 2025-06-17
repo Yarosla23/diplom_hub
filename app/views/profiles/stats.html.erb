@@ -1,10 +1,9 @@
 <%= content_for :title, "Статистика #{@user.name}" %>
 
 <div class="max-w-7xl mx-auto py-8 px-4">
-  <h1 class="text-3xl font-bold mb-8 text-center">Статистика пользователя <%= @user.name %></h1>
+  <h1 class="text-3xl font-bold mb-10 text-center">Статистика пользователя <%= @user.name %></h1>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-    <!-- Статистика задач -->
     <div class="bg-white rounded-2xl shadow-lg p-6 h-[400px]">
       <h2 class="text-xl font-semibold mb-4">Статус агроопераций</h2>
       <div class="h-[300px]">
@@ -12,7 +11,6 @@
       </div>
     </div>
 
-    <!-- Распределение оценок -->
     <div class="bg-white rounded-2xl shadow-lg p-6 h-[400px]">
       <h2 class="text-xl font-semibold mb-4">Рейтинг работника</h2>
       <div class="h-[300px]">
@@ -29,17 +27,14 @@ let jobStatusChart = null;
 let ratingsChart = null;
 
 function initializeCharts() {
-  // Уничтожаем существующие графики, если они есть
   if (jobStatusChart) jobStatusChart.destroy();
   if (ratingsChart) ratingsChart.destroy();
 
-  // Получаем данные с сервера
   fetch(`/profiles/<%= @user.id %>/stats.json`)
     .then(response => response.json())
     .then(data => {
       console.log('Received data:', data);
 
-      // Данные для графика статуса задач
       const jobStatusData = {
         labels: ['В процессе', 'Завершены', 'Запланированы'],
         datasets: [{
@@ -52,7 +47,6 @@ function initializeCharts() {
         }]
       };
 
-      // Данные для графика рейтингов
       const ratingsData = {
         labels: ['1', '2', '3', '4', '5'],
         datasets: [{
@@ -68,7 +62,6 @@ function initializeCharts() {
         }]
       };
 
-      // Создаем графики
       try {
         jobStatusChart = new Chart(
           document.getElementById('jobStatusChart'),

@@ -2,9 +2,18 @@
 <html class="h-full">
   <head>
     <title><%= content_for(:title) || "Diplom" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Diplom">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Diplom Application">
+    <meta name="application-name" content="Diplom">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="msapplication-TileImage" content="/pwa_icon.png">
+    
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -21,35 +30,48 @@
       }
     </style>
 
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="apple-touch-icon" href="/pwa_icon.png">
+    <link rel="apple-touch-startup-image" href="/pwa_icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap" rel="stylesheet">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-
     <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" %>
     <%= javascript_include_tag "https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js", defer: true %>
 
-
     <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/service-worker.js')
-          .then(registration => {
-            console.log('Service Worker зарегистрирован:', registration);
-          })
-          .catch(error => {
-            console.error('Ошибка регистрации Service Worker:', error);
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js', {
+            scope: '/'
+          }).then(registration => {
+            console.log('ServiceWorker registration successful with scope:', registration.scope);
+            
+            // Проверяем, можно ли установить PWA
+            if ('getInstalledRelatedApps' in navigator) {
+              navigator.getInstalledRelatedApps().then(relatedApps => {
+                console.log('Installed related apps:', relatedApps);
+              });
+            }
+          }).catch(err => {
+            console.error('ServiceWorker registration failed:', err);
           });
+        });
+      }
+
+      // Добавляем обработчик для установки PWA
+      window.addEventListener('beforeinstallprompt', (e) => {
+        console.log('PWA install prompt triggered');
+        e.preventDefault();
+        // Сохраняем событие для использования позже
+        window.deferredPrompt = e;
       });
-    }
-  </script>
-  
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <%# Flatpickr для датапикера %>
